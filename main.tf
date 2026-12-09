@@ -11,5 +11,12 @@ data "aws_security_groups" "security_groups_lookup" {
       values = filter.value.values
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
